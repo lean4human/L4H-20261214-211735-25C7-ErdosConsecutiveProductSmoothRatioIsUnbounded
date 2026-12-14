@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-211735-25C7-ErdosConsecutiveProductSmoothRatioIsUnbounded",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "f76bd814d42382921aec657dbdbb9478986c64195d6096eca2714f2b2c953d4e",
+      "source": {
+        "revision": "0c913ac7722226b61233c35a4014e035b9f575da",
+        "path": "README.md",
+        "sha256": "dd4fc081c2fdf093bb4dd51b1682b2118eb10df840f1181015e5fa309d4c13a8",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Printed page 30, definition of the part supported on a fixed list of primes and the last line. Printed page 31, first equation (16) and the following sentence.",
+        "prior_credit": "Paul Erdős stated the conjecture. He attributes the general eventual upper bound to Kurt Mahler and states a constant-multiple lower bound. Thomas F. Bloom’s index credits Stefan Steinerberger with a construction for the fixed lower bound. The Formal Conjectures Authors formalized that lower bound. The Left to Solve project has formalized the Mahler upper-bound specialization, with Ali Uyar proving its final open leaf."
+      },
+      "reading": {
+        "en": {
+          "statement": "Does the following limit superior equal positive infinity?\n\n$$\\limsup_{n\\to\\infty}\\frac{A_n}{n\\log n}=+\\infty$$\n\nEquivalently, for every real $C>0$ and every nonnegative integer $N$, does there exist an integer $n$ satisfying all three inequalities below?\n\n$$n\\ge 2,\\qquad n\\ge N,\\qquad A_n>C\\,n\\log n.$$",
+          "title": "Erdős Problem 933 on the normalized largest 3-smooth divisor of a product of consecutive integers",
+          "value": "The target captures the full growth question by asking for a witness above every positive threshold in every tail."
+        },
+        "zh": {
+          "statement": "下面的上极限是否为正无穷？\n\n$$\\limsup_{n\\to\\infty}\\frac{A_n}{n\\log n}=+\\infty$$\n\n等价地，对每个实数 $C>0$ 和每个非负整数 $N$，是否都存在整数 $n$ 同时满足以下三个不等式？\n\n$$n\\ge 2,\\qquad n\\ge N,\\qquad A_n>C\\,n\\log n.$$",
+          "title": "相邻整数乘积中最大 3-光滑因子的归一化上极限（Erdős 第 933 题）",
+          "value": "目标要求在每个尾部都能找到超过给定正阈值的项，以此刻画归一化比值的上极限。"
+        }
+      }
+    }
+  }
 }
