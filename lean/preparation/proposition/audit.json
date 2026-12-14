@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "去掉 n=0 和 n=1 不改变 atTop 的尾部或上极限。正实数阈值在有限实数中向上共尾，涵盖上确界的全部无界性要求。",
+      "clause": "limsup-and-every-tail",
+      "conclusion": "若尾部上确界全为正无穷，任一有限正阈值在每个尾部都可严格超过。若每尾部可超过所有正阈值，则各上确界均为正无穷，其下确界也为正无穷。",
+      "definitions": "设 R_n=A_n/(n log n)，尾部 T_N 是所有 n≥max(2,N) 的自然数。上极限是各尾部上确界在扩展实数中的下确界。",
+      "dependencies": "使用自然数的共尾尾部刻画、扩展实数中确界的定义和正实数阈值的共尾性。比值转成乘法不等式依赖分母严格为正。",
+      "hypotheses": "作者考虑沿整数 n→∞ 的序列。冻结稿在 n≥2 的尾部定义比值，每个允许下标对应严格正的实数分母。",
+      "nonvacuity": "每个 T_N 至少含 max(2,N)，例如 N=0 时含 n=2。单个有限比值无法为同一尾部的所有正实数阈值作见证。",
+      "quantifiers": "扩展实数上极限等于正无穷，当且仅当对每个正实数阈值和每个自然数尾部下界都有一个严格越过阈值的见证。",
+      "scope_and_credit": "Paul Erdős 的 Er76d 印刷页 30 末行引出猜想，印刷页 31 页首第一个式（16）陈述它，下一句说当时没有证明。对应冻结稿第 5–7 行和 Target.lean 第 4–8 行。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "N=0 和 N=1 都由 n≥2 处理。N≥2 时 n=N 可作为候选，是否可用取决于严格增长不等式。C=0 不在正阈值范围内。",
+      "clause": "threshold-and-tail-domains",
+      "conclusion": "中英题面要求的存在见证与 Lean 的存在量词及两个下界逐项相符。乘开后的严格增长条件保留在同一见证的合取内。",
+      "definitions": "N 表示尾部下界，n 是相邻整数 n 与 n+1 的首项。中文非负整数 N 对应 ℕ，整数 n 由 n≥2 限定到自然数范围。",
+      "dependencies": "用自然数的 atTop 尾部基将趋于无穷落实为 N≤n。只依赖阈值与尾部的量词刻画，无需假定固定阈值下界或 Mahler 上界。",
+      "hypotheses": "0<C 是关于任意实数阈值的唯一限制。见证同时满足 2≤n 和 N≤n，正性和尾部约束均直接出现在 Lean。",
+      "nonvacuity": "即使任意给定 N 后能取到 n≥max(2,N)，该 n 仍须满足增长条件。固定的有限初段见证无法满足任意 N 的要求。",
+      "quantifiers": "Lean 依次全称量化 C : ℝ 和 N : ℕ，再为每一对允许输入存在量化 n : ℕ。见证允许依赖 C 与 N。",
+      "scope_and_credit": "对应冻结稿英文第 9–11 行、中文第 45–47 行及 Target.lean 第 4–6 行。固定 Lean 索引第 46–50 行以 EReal 的 atTop.limsup 陈述同题。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "在 n=2 时乘积为 6，两项赋值均为 1。n=4 时乘积为 20，3 的赋值为 0，3^0=1，允许这种情形。",
+      "clause": "natural-prime-valuations",
+      "conclusion": "由素因子分解，得到唯一的 n(n+1)=2^a 3^b m，余因子满足 gcd(m,6)=1。两幂之积正是原刊 A(n(n+1);2,3) 和冻结稿中的 A_n。",
+      "definitions": "padicValNat 2 (n*(n+1)) 与 padicValNat 3 (n*(n+1)) 分别给出两种精确整除指数，先在 ℕ 中计算幂与积，再把结果嵌入 ℝ。",
+      "dependencies": "依赖正自然数的素因子唯一分解与两种自然数赋值的精确整除含义。强制类型转换仅作用于计算完毕的分子。",
+      "hypotheses": "n≥2 保证 n(n+1)>0。因 2 和 3 为不同素数，除尽对应幂后所得正整数余因子与 6 互素。",
+      "nonvacuity": "两个赋值取自 n(n+1) 的实际素因子分解，余因子可以等于 1。分子既有确定的正整数值，也允许仅由 2 的幂构成，例如 n=4 时 A_n=4。",
+      "quantifiers": "对每个候选自然数 n≥2，分别取素数 2 和 3 在同一个自然数 n(n+1) 上的赋值。两个指数均由 n 唯一确定。",
+      "scope_and_credit": "原刊印刷页 30 中部以精确整除定义 A(m;p₁,…,pᵣ)。对应冻结稿第 19–23、51–55 行，Target.lean 第 7–8 行，Formal Conjectures 固定声明第 36–40 行。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=1 时自然对数为零，n=0 也不能作正分母的见证。n=2 时分母为 2 log 2>0。等号情形不能满足该阈值的严格条件。",
+      "clause": "positive-denominator-and-strict-inequality",
+      "conclusion": "乘以严格正的 D_n 保持不等号方向，所以 A_n/D_n>C 等价于 C·D_n<A_n。后式与 Lean 的左端、右端及严格小于完全一致。",
+      "definitions": "分母 D_n=(n:ℝ)·Real.log(n:ℝ)，其中 Real.log 对应稿件所用实数自然对数。分子是已经嵌入实数的自然数 A_n。",
+      "dependencies": "只使用实自然对数在 x>1 时严格为正，以及正实数乘除保持严格不等号方向。实数强制类型转换保持自然数分子的值。",
+      "hypotheses": "2≤n 推出实数 1<(n:ℝ)，因而 Real.log(n:ℝ)>0 且 (n:ℝ)>0。两因子相乘得到严格正的 D_n。",
+      "nonvacuity": "正分母使增长比较具有实际约束。例如 n=2 时 A_n=6 且比值有限，C 取该比值时两个严格不等式同时为假。",
+      "quantifiers": "对每个正实数 C 和每个合格见证 n 单独建立不等式的双向等价，因此乘法改写可置于原有全称与存在量词内部。",
+      "scope_and_credit": "对应原刊印刷页 31 页首归一化分母 n log n、冻结稿第 11、23、47、55 行和 Target.lean 第 5–8 行。此处是命题的等价改写。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "066da77da8f35224af7670c0044cc55c331f7b46a724fc5f0c9a65a86ba9bafe",
+  "repository": "lean4human/L4H-20261214-211735-25C7-ErdosConsecutiveProductSmoothRatioIsUnbounded",
+  "reviewer_operation": "site-review-LIorpFPfbvWaWD9--KyH8b9_Nt6gpq5v83SLVDXU2sc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "原刊印刷页 30 的精确整除定义固定了分子，页末引语与页 31 页首第一个式（16）及随后一句固定了猜想及原刊状态。两种自然数赋值由唯一分解确定分子，n≥2 允许在任意尾部按严格正分母双向换算。上极限为正无穷与每个尾部的上确界为正无穷等价，再由正实数阈值向上共尾得到冻结目标的全部量词。这个推导在两个方向均成立，因此证明或否证冻结命题都直接回答原问。页 30 式（15）的有效化方向、固定阈值下界和页 32 重号的式（16）各有独立的范围。",
+  "source_digest": "42fc580916a9800b4e7364c8bbd3493fe94a90b5bb4516781d773cbce2c71df8",
+  "target_id": "proposition"
+}
