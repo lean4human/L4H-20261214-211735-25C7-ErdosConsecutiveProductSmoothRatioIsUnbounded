@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "f76bd814d42382921aec657dbdbb9478986c64195d6096eca2714f2b2c953d4e",
-      "source": {
-        "revision": "51226595d847fdec0ee270479b4313512b02bdfb",
-        "path": "README.md",
-        "sha256": "42fc580916a9800b4e7364c8bbd3493fe94a90b5bb4516781d773cbce2c71df8",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Printed page 30, definition of the part supported on a fixed list of primes and the last line. Printed page 31, first equation (16) and the following sentence.",
-        "prior_credit": "Paul Erdős stated the conjecture. He attributes the general eventual upper bound to Kurt Mahler and states a constant-multiple lower bound. Thomas F. Bloom’s index credits Stefan Steinerberger with a construction for the fixed lower bound. The Formal Conjectures Authors formalized that lower bound. The Left to Solve project has formalized the Mahler upper-bound specialization, with Ali Uyar proving its final open leaf."
-      },
       "reading": {
         "en": {
           "statement": "Does the following limit superior equal positive infinity?\n\n$$\\limsup_{n\\to\\infty}\\frac{A_n}{n\\log n}=+\\infty$$\n\nEquivalently, for every real $C>0$ and every nonnegative integer $N$, does there exist an integer $n$ satisfying all three inequalities below?\n\n$$n\\ge 2,\\qquad n\\ge N,\\qquad A_n>C\\,n\\log n.$$",
@@ -35,7 +23,43 @@
           "title": "相邻整数乘积中最大 3-光滑因子的归一化上极限（Erdős 第 933 题）",
           "value": "目标要求在每个尾部都能找到超过给定正阈值的项，以此刻画归一化比值的上极限。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "n=0、1 均处于可去掉的有限起始段，n=2 进入定义域且分母严格为正。N=0 或 1 时 n≥2 仍生效。某个素数不整除乘积时该赋值可为零。",
+        "correspondence": {
+          "conclusion": "原文要求归一化比值的扩展实数上极限为正无穷。冻结目标要求每个尾部对每个正阈值都有严格超越的见证。",
+          "correspondence": "上极限是尾部上确界的下确界，等于正无穷恰当每个尾部上确界都是正无穷。正实数阈值向上共尾。n≥2 给出 n log n>0，故比值越过 C 当且仅当 C(n log n)<A_n。两种表述的真假相同。",
+          "definitions": "冻结稿第 19–23、51–55 行用余因子与 6 互素的分解定义 A_n。Target.lean 第 7–8 行把素数 2 和 3 的 padicValNat 用于同一个自然数乘积，计算自然数幂之积后转入实数。",
+          "hypotheses": "任意 C : ℝ 满足 C>0，任意 N : ℕ 规定尾部，见证 n : ℕ 满足 n≥2 和 n≥N。n≥2 同时保证正整数乘积和严格正的实分母。",
+          "reviewer": "site-review-LIorpFPfbvWaWD9--KyH8b9_Nt6gpq5v83SLVDXU2sc",
+          "scope": "审核仅覆盖 Er76d 印刷页 31 页首首个式（16）对应的完整猜想。印刷页 30 的式（15）与固定阈值结果提供背景，式（15）的有效化与令 ε 随 n 趋零属于该上界的研究方向。印刷页 32 第二个式（16）讨论连续整数块乘积的 Q₂ 部分的最终上界。",
+          "source_statement": "Er76d 印刷页 30 中部定义 A(m;p₁,…,pᵣ)，页末以 “and I expect that” 引出印刷页 31 页首第一个式（16）。该式断言 limsup A(n(n+1);2,3)/(n log n)=+∞，紧随其后的句子说明作者当时没有证明。"
+        },
+        "dependencies": "依赖正自然数素因子唯一分解、自然数 atTop 的共尾尾部、扩展实数上下确界、实对数正性及正数乘除的严格保序。数学对应按原刊和源码静态核验。",
+        "domains": "指标与尾部下界为自然数，2 和 3 的赋值与幂积先在自然数中计算。比较在实数中进行，分母用实自然对数。正无穷指原文上极限的扩展实数顶元。",
+        "evidence": {
+          "audit_sha256": "593fc5d3df6394aeb87f7054cf2732f803801072937f16521f3230e0d185012f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "066da77da8f35224af7670c0044cc55c331f7b46a724fc5f0c9a65a86ba9bafe"
+        },
+        "nonvacuity": "所有尾部均含 max(2,N)，且每个有限阈值都可以提出问题。有限初段与单个固定阈值的无穷多个见证均不足以覆盖整个量词要求。",
+        "preparer": "site-publication-51226595d847fdec0ee270479b4313512b02bdfb",
+        "reviewer": "site-review-LIorpFPfbvWaWD9--KyH8b9_Nt6gpq5v83SLVDXU2sc",
+        "source_sha256": "42fc580916a9800b4e7364c8bbd3493fe94a90b5bb4516781d773cbce2c71df8",
+        "target_digest": "f76bd814d42382921aec657dbdbb9478986c64195d6096eca2714f2b2c953d4e"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Printed page 30, definition of the part supported on a fixed list of primes and the last line. Printed page 31, first equation (16) and the following sentence.",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős stated the conjecture. He attributes the general eventual upper bound to Kurt Mahler and states a constant-multiple lower bound. Thomas F. Bloom’s index credits Stefan Steinerberger with a construction for the fixed lower bound. The Formal Conjectures Authors formalized that lower bound. The Left to Solve project has formalized the Mahler upper-bound specialization, with Ali Uyar proving its final open leaf.",
+        "revision": "51226595d847fdec0ee270479b4313512b02bdfb",
+        "sha256": "42fc580916a9800b4e7364c8bbd3493fe94a90b5bb4516781d773cbce2c71df8"
+      },
+      "state": "ready",
+      "target_digest": "f76bd814d42382921aec657dbdbb9478986c64195d6096eca2714f2b2c953d4e"
     }
   }
 }
